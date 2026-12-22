@@ -113,11 +113,20 @@ function home(){
   const s2=el('div','','stat',null,st);el('b',totalSolved,'',null,s2);el('span','سؤال محلول','',null,s2);
   const s3=el('div','','stat',null,st);el('b',marks.length,'',null,s3);el('span','سؤال معلّم ⭐','',null,s3);
 
-  el('h2','اسم الطالب (إجباري قبل البدء)');
+  const hasName=studentName.trim().length>=2;
+  const nameTitle=el('h2',hasName?'أهلاً يا '+studentName+' 👋':'اسم الطالب (إجباري قبل البدء)');
+  const changeBtn=el('button','تغيير الاسم','mini-btn',()=>{
+    changeBtn.style.display='none';
+    inp.style.display='block';
+    nameTitle.textContent='اسم الطالب (إجباري قبل البدء)';
+    inp.focus();
+  });
+  changeBtn.style.display=hasName?'inline-block':'none';
   const inp=el('input','','inp');
   inp.placeholder='اكتب اسمك هنا عشان تقدر تبدأ الحل';
   inp.value=studentName;
   inp.required=true;
+  inp.style.display=hasName?'none':'block';
   const errEl=el('div','','err-txt');
   inp.oninput=()=>{
     saveName(inp.value);
